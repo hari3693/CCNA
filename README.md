@@ -249,6 +249,80 @@ If Floor 1 and Floor 2 need to be logically separated (for example, **Floor 1 = 
 * **Larger office / security separation:** Use **Option 2** (add a Router or Layer 3 switch so you can control or filter traffic between the two floors using firewall rules/ACLs).
 * 
 
+OSI Model
+<img width="800" height="618" alt="image" src="https://github.com/user-attachments/assets/0fff521b-6e88-4fa6-8a5d-35d957cc3101" />
+<img width="769" height="559" alt="image" src="https://github.com/user-attachments/assets/2a80ddcc-ea0c-443b-8699-2bf4a34defe7" />
+<img width="1000" height="500" alt="image" src="https://github.com/user-attachments/assets/1a370fe8-ac35-4496-8749-8dcfd6912cae" />
+
+Here is a breakdown of the **OSI 7-Layer Model** from your diagram, explained with real-time examples (using **opening an HTTPS website or sending an email**).
+
+*(Quick note: the title in the image says "Open Source Interconnection," though the standard name is **Open Systems Interconnection**.)*
+
+---
+
+### 1. Application Layer (Layer 7) — End User Interface
+
+* **What it does:** The layer closest to you—the program that creates data to send or displays data received.
+* **Key protocols/examples:** **SMTP** (email), **HTTP/HTTPS** (web browsers), FTP, DNS.
+* **Real-time example:** You open Chrome and type `[https://www.amazon.in](https://www.amazon.in)`, or click **Send** on an email in Gmail.
+
+### 2. Presentation Layer (Layer 6) — Translator & Encryption
+
+* **What it does:** Formats, translates, compresses, and **encrypts/decrypts** data so both computers understand it.
+* **Key formats/examples:** **JPEG, GIF, TIFF, ASCII**, TLS/SSL encryption.
+* **Real-time example:** Your browser encrypts your login password using HTTPS/TLS before sending it, and decodes product images (`.jpeg`/`.png`) so they display properly on your screen.
+
+### 3. Session Layer (Layer 5) — Managing Conversations
+
+* **What it does:** Establishes, maintains, synchronizes, and cleanly closes communication sessions between two devices using logical ports.
+* **Key protocols/examples:** **RPC, SQL, NFS**, NetBIOS.
+* **Real-time example:** Keeping you logged in while you browse pages on an online banking portal, or managing a database connection session between an app server and an Oracle/MySQL database—and closing it when you log out.
+
+### 4. Transport Layer (Layer 4) — Reliable Delivery & Flow Control
+
+* **What it does:** Breaks large messages into smaller segments, numbers them, checks for errors, and controls delivery speed.
+* **Key protocols:** **TCP** (reliable, ordered delivery—like a phone call with confirmation) and **UDP** (fast, connectionless—like live video/audio streaming).
+* **Real-time example:** When you download a PDF, **TCP** ensures every segment arrives in the exact right order and re-sends any lost piece. During a live Microsoft Teams call, **UDP** prioritizes speed over re-sending missed packets.
+
+### 5. Network Layer (Layer 3) — Routing & IP Addressing
+
+* **What it does:** Wraps segments into **packets** containing **IP addresses** and picks the best path across networks.
+* **Key devices/protocols:** **Routers**, **IP, ICMP** (used by `ping`).
+* **Real-time example:** Your home router and ISP routers read the destination IP address of `amazon.in` and route your packets across the internet to the right data center. (In AWS/Azure, this is where **VPC/VNet subnets and Route Tables** operate.)
+
+### 6. Data Link Layer (Layer 2) — Local Node-to-Node Delivery
+
+* **What it does:** Wraps packets into **frames** containing **MAC addresses** (hardware addresses) to move data between directly connected devices on the same local network, plus error checking.
+* **Key devices/protocols:** **Switch, Bridge, WAP (Wi-Fi Access Point)**, NIC card, PPP.
+* **Real-time example:** Inside an office floor, your laptop's **NIC** sends a frame to the local **Switch**, which uses MAC addresses to forward it to the correct printer or router port.
+
+### 7. Physical Layer (Layer 1) — Raw Bits on Wires or Airwaves
+
+* **What it does:** Transmits the raw stream of **1s and 0s (bits)** as electrical voltages, light pulses, or radio waves.
+* **Key devices/media:** **Cables** (Cat6 Ethernet, fiber-optic), **Hubs**, Wi-Fi radio signals.
+* **Real-time example:** Data traveling as electrical signals through your Ethernet cable or as radio waves between your phone and home Wi-Fi router.
+
+
+
+---
+
+### Quick Summary Table
+
+| Layer | Data Unit | Key Address / Concept | Main Device / Protocol | Real-Time Example |
+| --- | --- | --- | --- | --- |
+| **7. Application** | Data | User apps | HTTP, SMTP, DNS | Chrome browser, Gmail |
+| **6. Presentation** | Data | Format & Encryption | JPEG, ASCII, TLS | Encrypting passwords, decoding images |
+| **5. Session** | Data | Session control | SQL, RPC, NFS | Keeping a login or DB session alive |
+| **4. Transport** | Segment | Port numbers | **TCP**, **UDP** | Downloading a file (TCP) vs. video call (UDP) |
+| **3. Network** | **Packet** | **IP Address** | **Router**, IP, ICMP | Routing across the internet / VPC |
+| **2. Data Link** | **Frame** | **MAC Address** | **Switch**, WAP, NIC | Laptop talking to local office switch |
+| **1. Physical** | **Bits** | Volts / Light / Radio | Cables, **Hub** | Ethernet wire, fiber cable, Wi-Fi signal
+
+ |
+
+*(The right column of your diagram also maps these to the older **DoD 4-layer / TCP-IP model**: Process, Host-to-Host, Internet, and Network—where **Packet Filtering** firewalls act around Layers 3–4, and **Gateways** can operate across all layers.)*
+
+
 
 
 
